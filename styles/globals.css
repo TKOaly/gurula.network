@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -17,7 +15,7 @@
 }
 
 body {
-  @apply bg-gradient-to-b from-zinc-600 to-zinc-700;
+  @apply bg-linear-to-b from-zinc-600 to-zinc-700;
 }
 
 .skeleton-box {

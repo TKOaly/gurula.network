@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 export interface TabBarTab {
   key: string
@@ -12,15 +12,8 @@ export type TabBarProps<T extends TabBarTab> = {
 }
 
 export const TabBar = <T extends TabBarTab>({ tabs, selected, onSelect }: TabBarProps<T>) => {
-  const tabRefs = useRef<HTMLDivElement[]>([]);
+  const tabRefs = useRef<(HTMLDivElement | null)[]>([]);
   const backgroundRef = useRef<HTMLDivElement>(null);
-
-  const setTabRef = (i: number) => (ref: HTMLDivElement) => tabRefs.current[i] = ref;
-
-  const handleSelect = useCallback((tab: T, i: number) => {
-    const ref = tabRefs.current[i];
-    onSelect(tab.key, i, tab);
-  }, [tabRefs, backgroundRef, onSelect]);
 
   useEffect(() => {
     const ref = tabRefs.current[tabs.findIndex(t => t.key === selected)];
@@ -34,7 +27,7 @@ export const TabBar = <T extends TabBarTab>({ tabs, selected, onSelect }: TabBar
       backgroundRef.current.style.top = ref.offsetTop + 'px';
     }
 
-  }, [selected]);
+  }, [selected, tabs]);
 
   useEffect(() => {
     const background = backgroundRef.current;
@@ -63,10 +56,10 @@ export const TabBar = <T extends TabBarTab>({ tabs, selected, onSelect }: TabBar
         tabs.map((tab, i) => (
           <div
             key={tab.key}
-            ref={setTabRef(i)}
+            ref={ref => { tabRefs.current[i] = ref; }}
             style={{ WebkitTapHighlightColor: 'rgba(0,0,0,0)' }}
             className={`py-1 px-2 select-none transition duration-0 cursor-pointer rounded-md font-bold text-zinc-200 ${selected === tab.key && 'bg-[#6e6e75] delay-200'}`}
-            onClick={() => handleSelect(tab, i)}
+            onClick={() => onSelect(tab.key, i, tab)}
           >
             {tab.label}
           </div>

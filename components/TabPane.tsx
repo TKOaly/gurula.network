@@ -1,11 +1,9 @@
-import React, { PropsWithChildren, MouseEvent,  createContext, useContext, useMemo, useRef, useState } from "react";
+import React, { PropsWithChildren, MouseEvent, useMemo, useRef, useState } from "react";
 import { TabBar, TabBarTab } from "./TabBar";
 
 export type TabPaneProps = PropsWithChildren<{}>;
 
 export const TabPane = ({ children }: PropsWithChildren<{ label: string }>) => {
-  const context = useContext(TabPaneContext);
-
   return (
     <ul className="mt-4 shrink-0 snap-center snap-always w-full">
       {children}
@@ -13,16 +11,7 @@ export const TabPane = ({ children }: PropsWithChildren<{ label: string }>) => {
   );
 };
 
-interface TabPaneContextValue {
-  paneRefs: HTMLDivElement[]
-}
-
-const TabPaneContext = createContext<TabPaneContextValue>({
-  paneRefs: [],
-});
-
 export const TabPaneContainer = ({ children }: TabPaneProps) => {
-  const contextRef = useRef({ paneRefs: [] });
   const containerRef = useRef<HTMLDivElement>(null);
   const scrollDetectionPause = useRef<{ state: null | { id: string, target: number } }>({ state: null });
 
@@ -30,7 +19,7 @@ export const TabPaneContainer = ({ children }: TabPaneProps) => {
     const tabs: TabBarTab[] = [];
 
     React.Children.forEach(children, (child) => {
-      if (!React.isValidElement(child)) return;
+      if (!React.isValidElement<{ label: string }>(child)) return;
 
       if (!child.key || !child.props.label) {
         throw new Error('TabPane should have key and label props.');
@@ -86,7 +75,7 @@ export const TabPaneContainer = ({ children }: TabPaneProps) => {
   };
 
   return (
-    <TabPaneContext.Provider value={contextRef.current}>
+    <>
       <TabBar
         tabs={tabs}
         selected={active}
@@ -99,6 +88,6 @@ export const TabPaneContainer = ({ children }: TabPaneProps) => {
       >
         { children }
       </div>
-    </TabPaneContext.Provider>
+    </>
   );
 };

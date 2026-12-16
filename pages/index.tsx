@@ -18,13 +18,13 @@ export default function Home() {
         </div>
         <div className="grow" />
         <div className="items-center justify-end grow gap-5 flex">
-          <a onClick={() => setHelpDialogOpen(true)} className={`py-1 pl-2 pr-1 cursor-pointer rounded-md font-bold text-zinc-200 bg-zinc-100 bg-opacity-10`}>
+          <a onClick={() => setHelpDialogOpen(true)} className={`py-1 pl-2 pr-1 cursor-pointer rounded-md font-bold text-zinc-200 bg-zinc-100/10`}>
             <span className="flex items-center gap-0.5">Help <HelpCircle className="h-4" /></span>
           </a>
-          <a href="https://tko-aly.fi/" className={`py-1 pl-2 pr-1 cursor-pointer rounded-md font-bold text-zinc-200 bg-zinc-100 bg-opacity-10 hidden sm:block`}>
+          <a href="https://tko-aly.fi/" className={`py-1 pl-2 pr-1 cursor-pointer rounded-md font-bold text-zinc-200 bg-zinc-100/10 hidden sm:block`}>
             <span className="flex items-center gap-0.5">TKO-äly <ExternalLink className="h-4" /></span>
           </a>
-          <a href="https://heppa.tko-aly.fi/" className={`py-1 pl-2 pr-1 cursor-pointer rounded-md font-bold text-zinc-200 bg-zinc-100 bg-opacity-10 hidden sm:block`}>
+          <a href="https://heppa.tko-aly.fi/" className={`py-1 pl-2 pr-1 cursor-pointer rounded-md font-bold text-zinc-200 bg-zinc-100/10 hidden sm:block`}>
             <span className="flex items-center gap-0.5">Heppa <ExternalLink className="h-4" /></span>
           </a>
         </div>
