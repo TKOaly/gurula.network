@@ -59,6 +59,7 @@ export const Histogram = () => {
         <Tooltip
           cursor={{ fill: 'rgba(255,255,255,0.1)' }}
           content={({ payload, label }) => {
+            if (typeof label !== "number") return null;
             try {
               return (
                 <div className="bg-zinc-900 py-1 px-2 rounded-sm bg-opacity-80 text-zinc-200 shadow-lg">
