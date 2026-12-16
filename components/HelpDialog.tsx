@@ -7,6 +7,12 @@ export type Props = {
   show: boolean
 }
 
+const MoreInfoLink = (props: ComponentProps<"a">) => (
+  <div className="mt-1.5">
+    <a {...props} className="whitespace-nowrap font-semibold">{ props.children ?? 'More info (Finnish)' } <ExternalLink className="h-4 w-4 inline-block align-middle relative -top-0.5 ml-0.5" /></a>
+  </div>
+);
+
 export const HelpDialog = ({ onClose, show }: Props) => {
   const backdropRef = useRef<HTMLDivElement>(null);
 
@@ -21,12 +27,6 @@ export const HelpDialog = ({ onClose, show }: Props) => {
       document.body.style.overflow = 'unset';
     };
   }, [show]);
-
-  const MoreInfoLink = (props: ComponentProps<"a">) => (
-    <div className="mt-1.5">
-      <a {...props} className="whitespace-nowrap font-semibold">{ props.children ?? 'More info (Finnish)' } <ExternalLink className="h-4 w-4 inline-block align-middle relative -top-0.5 ml-0.5" /></a>
-    </div>
-  );
 
   const handleBackdropClick = (evt: React.MouseEvent<HTMLDivElement>) => {
     if (evt.target === backdropRef.current && show) {

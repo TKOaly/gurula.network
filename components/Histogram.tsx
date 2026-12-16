@@ -40,7 +40,7 @@ export const Histogram = () => {
     }
 
     return ticks;
-  }, [data]);
+  }, [data, timestamp]);
 
   return (
     <ResponsiveContainer width="100%" height="100%">

@@ -14,7 +14,7 @@ const GUR_COLORS = [
 ];
 
 export const Logo = () => {
-  const [[g, u, r], setColors] = useState(shuffle(GUR_COLORS));
+  const [[g, u, r], setColors] = useState(() => shuffle(GUR_COLORS));
 
   const reshuffleColors = () => {
     let newColors = [g, u, r];
@@ -33,9 +33,9 @@ export const Logo = () => {
   };
 
   const generateGradient = (id: string, color: string) => (
-    <linearGradient id={id} x1={0} x2={0} y1={0} y2={1}>
-      <stop offset="0%" stop-color={chroma(color).brighten(0.33)} />
-      <stop offset="100%" stop-color={chroma(color).darken(0.33)} />
+    <linearGradient key={id} id={id} x1={0} x2={0} y1={0} y2={1}>
+      <stop offset="0%" stopColor={chroma(color).brighten(0.33).hex()} />
+      <stop offset="100%" stopColor={chroma(color).darken(0.33).hex()} />
     </linearGradient>
   );
 
@@ -44,7 +44,7 @@ export const Logo = () => {
       <defs>
         {Object.entries(colors).map(([ name, color ]) => generateGradient(`${name}_gradient`, color))}
       </defs>
-      <g transform="translate(-60.315 -62.893)" stroke-width=".26458">
+      <g transform="translate(-60.315 -62.893)" strokeWidth=".26458">
         <g aria-label="GUR">
           <path fill="url(#g_gradient)" d="m76.349 70.408v8.9958q-2.54 1.8521-6.4029 1.8521-4.2862 0-6.9585-2.4606t-2.6723-6.694q0-4.1804 2.7781-6.694 2.8046-2.5135 7.0908-2.5135 3.0162 0 5.2123 1.1112v4.0746q-2.54-1.4552-5.2123-1.4552-2.5135 0-3.9952 1.5081-1.4817 1.4817-1.4817 3.9687 0 2.5135 1.4552 3.9952 1.4552 1.4817 3.9687 1.4817 1.1377 0 2.249-0.34396v-3.3602h-2.884v-3.466z"/>
           <path fill="url(#u_gradient)" d="m89.948 74.165v-10.954h4.0746v10.927q0 3.4925-1.9579 5.3446-1.9579 1.8256-5.2917 1.8256-3.2808 0-5.2652-1.8256-1.9844-1.8256-1.9844-5.1594v-11.112h4.0746v11.086q0 3.3073 3.175 3.3073 3.175 0 3.175-3.4396z"/>
