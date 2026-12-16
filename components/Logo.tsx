@@ -21,7 +21,7 @@ export const Logo = () => {
 
     do {
       newColors = shuffle(GUR_COLORS);
-    } while (R.equals(newColors, [g, u, r]));
+    } while (R.isDeepEqual(newColors, [g, u, r]));
 
     setColors(newColors);
   };
