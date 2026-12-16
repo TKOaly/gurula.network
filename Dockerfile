@@ -1,4 +1,4 @@
-FROM node:18-alpine AS base
+FROM node:26-alpine AS base
 
 # 1. Install dependencies only when needed
 FROM base AS deps
@@ -16,7 +16,7 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN yarn build
+RUN npm run build
 
 # 3. Production image, copy all the files and run next
 FROM base AS runner
