@@ -9,7 +9,7 @@ const skeletonLengths = new Array(10)
 const LineSkeleton = ({ width }: { width: number }) => (
   <span style={{ width: `${width}ch` }} className="inline-block flex items-center">
     <span className="w-0 inline-block text-transparent">A</span>
-    <span className="inline-block grow rounded-sm h-[1em] skeleton-box"></span>
+    <span className="inline-block grow rounded-xs h-[1em] skeleton-box"></span>
   </span>
 );
 
@@ -18,7 +18,7 @@ export const ListSkeleton = () => (
     new Array(10)
       .fill(null)
       .map((_, i) => (
-        <li key={i} className="items-center py-2 px-3 rounded-md bg-zinc-100 bg-opacity-5 mb-2">
+        <li key={i} className="items-center py-2 px-3 rounded-md bg-zinc-100/5 mb-2">
           <div className="flex gap-2">
             <span className="text-zinc-400 shrink-0"><LineSkeleton width={10} /></span>
             <span className="grow" />
@@ -69,7 +69,7 @@ export const RecentlyStockedList = () => {
       <ul className="mt-4">
         { !recentlyStocked && <ListSkeleton /> }
         { recentlyStocked && recentlyStocked.map(({ time, name, isNew, count }) => (
-          <li key={name} className="items-center py-2 px-3 rounded-md bg-zinc-100 bg-opacity-5 mb-2">
+          <li key={name} className="items-center py-2 px-3 rounded-md bg-zinc-100/5 mb-2">
             <div className="flex gap-2">
               <span className="text-zinc-400 w-[12ch] shrink-0">{formatRelative(parseISO(time))}</span>
               <span className="grow" />

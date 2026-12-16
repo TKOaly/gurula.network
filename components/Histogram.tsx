@@ -62,7 +62,7 @@ export const Histogram = () => {
             if (typeof label !== "number") return null;
             try {
               return (
-                <div className="bg-zinc-900 py-1 px-2 rounded-sm bg-opacity-80 text-zinc-200 shadow-lg">
+                <div className="bg-zinc-900/80 py-1 px-2 rounded-xs text-zinc-200 shadow-lg">
                   <b>{format(subHours(timestamp, label + 1), 'HH:mm')}-{format(subHours(timestamp, label), 'HH:mm')}</b> <br/>
                   {payload?.[0]?.value} purchases
                 </div>

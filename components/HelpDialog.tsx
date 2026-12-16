@@ -44,7 +44,7 @@ export const HelpDialog = ({ onClose, show }: Props) => {
       ref={backdropRef}
       onClick={handleBackdropClick}
     >
-      <div className="md:rounded-xl text-zinc-200 p-5 flex flex-col bg-gradient-to-b shadow-2xl from-zinc-700/80 to-zinc-800/80 backdrop-blur-lg w-full h-full overflow-y-scroll md:overflow-hidden md:w-[40em] md:max-h-[90vh] md:h-auto">
+      <div className="md:rounded-xl text-zinc-200 p-5 flex flex-col bg-linear-to-b shadow-2xl from-zinc-700/80 to-zinc-800/80 backdrop-blur-lg w-full h-full overflow-y-scroll md:overflow-hidden md:w-[40em] md:max-h-[90vh] md:h-auto">
         <h1 className="text-2xl font-semibold gap-3 border-b-4 border-black/25 pb-3 flex items-center">
           <HelpCircle strokeWidth={2} className="h-7 w-7" />
           Help
@@ -77,7 +77,7 @@ export const HelpDialog = ({ onClose, show }: Props) => {
           <h3 className="text-xl font-semibold mt-5 mb-1">What if I do not want my purchases to be public?</h3>
           <p className="">
             Anyone can change their privacy settings by logging into the RV terminal in Gurula.
-            This is done by typing <code className="bg-black/20 py-0.5 px-1.5 rounded-sm shadow-lg text-[11pt] shadow-inner">privacy</code>, pressing <code className="bg-black/20 py-0.5 px-1 rounded-sm shadow-lg text-[11pt] shadow-inner">Enter</code>, and following the directions on the screen.
+            This is done by typing <code className="bg-black/20 py-0.5 px-1.5 rounded-xs shadow-lg text-[11pt] inset-shadow-sm">privacy</code>, pressing <code className="bg-black/20 py-0.5 px-1 rounded-xs shadow-lg text-[11pt] inset-shadow-sm">Enter</code>, and following the directions on the screen.
           </p>
         </div>
       </div>
