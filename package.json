@@ -28,7 +28,7 @@
     "remeda": "2.62.4",
     "sql-template-strings": "^2.2.2",
     "tailwindcss": "4.3.5",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
   "devDependencies": {
     "@types/chroma-js": "3.1.3",
